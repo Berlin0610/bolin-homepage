@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Patent List — Bolin Chen</title>
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20260817">
+  <style>
+    .patent-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 1.25rem 0; }
+    .patent-summary, .patent-note { color: var(--text-muted); font-size: 0.9em; }
+    .patent-section, .patent-group { scroll-margin-top: 8rem; }
+    .patent-group { margin-top: 2rem; }
+    .patent-group .pub-item { min-width: 0; overflow-wrap: anywhere; }
+    .patent-group .pub-title { display: block; margin: 0.35rem 0; }
+    .patent-group .pub-item p { margin: 0.35rem 0; }
+    .patent-numbers { font-size: 0.95em; font-weight: 600; }
+    .patent-status { display: block; font-size: 0.9em; }
+    .patent-sources { font-size: 0.9em; }
+    .patent-nav a:focus-visible, .patent-group a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 600px) {
+      .patent-section, .patent-group { scroll-margin-top: 11rem; }
+      .patent-group .pub-item { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <filter id="sketchy" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.035 0.042" numOctaves="4" result="noise" seed="42"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <filter id="sketchy-sm" x="-18%" y="-18%" width="136%" height="136%">
+      <feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="3" result="noise" seed="7"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
+<nav class="topnav" aria-label="Main navigation">
+  <a href="index.html" class="nav-name">Bolin Chen</a>
+  <a href="index.html#about">About</a>
+  <a href="index.html#news">News</a>
+  <a href="index.html#publications">Publications</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="index.html#education">Education</a>
+  <a href="index.html#service">Service</a>
+
+  <label class="theme-switch" title="Toggle light / dark">
+    <input class="theme-switch__checkbox" type="checkbox" aria-label="Toggle dark mode" />
+    <div class="theme-switch__container">
+      <div class="theme-switch__clouds"></div>
+      <div class="theme-switch__stars-container">
+        <svg fill="none" viewBox="0 0 144 55" xmlns="http://www.w3.org/2000/svg">
+          <path fill="currentColor" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" clip-rule="evenodd" fill-rule="evenodd"></path>
+        </svg>
+      </div>
+      <div class="theme-switch__circle-container">
+        <div class="theme-switch__sun-moon-container">
+          <div class="theme-switch__moon">
+            <div class="theme-switch__spot"></div>
+            <div class="theme-switch__spot"></div>
+            <div class="theme-switch__spot"></div>
+          </div>
+        </div>
+      </div>
+      <div class="theme-switch__shooting-star"></div>
+      <div class="theme-switch__shooting-star-2"></div>
+      <div class="theme-switch__meteor"></div>
+      <div class="theme-switch__stars-cluster">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+      </div>
+      <div class="theme-switch__aurora"></div>
+      <div class="theme-switch__comets">
+        <div class="comet"></div>
+        <div class="comet"></div>
+      </div>
+    </div>
+  </label>
+</nav>
+
+<main>
+  <section class="page-header">
+    <h1>Full Patent List</h1>
+    <p class="back-link"><a href="index.html#publications">← Back to Publications</a></p>
+  </section>
+
+  <section aria-label="Patent list overview">
+    <p class="patent-summary"><b>15 granted records (CN 8 / US 7) · 33 other published CN/US applications (CN 17 / US 16) · 14 PCT international publications · 62 regional records</b></p>
+    <p class="patent-note">Counts are regional records, not independent inventions or patent families. A/B publications of the same application are combined; distinct applications and divisionals remain separate even when their titles match. Granted means a grant publication was found, not that rights remain in force. Grant not confirmed means no grant was confirmed in this inventory; an A-only record does not rule out an existing or future grant. Unpublished applications are outside this publicly searchable list.</p>
+    <p class="patent-note">All inventors are displayed in each record's source order, with Bolin Chen highlighted once per card. Names originally recorded in Chinese are romanized for display; this is not a new official English inventor statement. Existing English name spelling and capitalization are retained. Every CN title is an <b>English translation</b>, not a verified official English title.</p>
+    <p class="patent-note">Sources: record metadata and linked publications on Google Patents, with supplementary sources where available; reviewed December 15, 2026. Google Patents legal-status labels are index assessments, not official patent-office determinations or legal advice. Current legal effect, complete cross-region families, and formal national-stage procedure types have not been independently verified. WO publications are not international grants; a PCT index label of Ceased does not imply national rights have expired.</p>
+    <nav class="patent-nav" aria-label="Patent regions and status groups">
+      <a href="#cn-granted">CN Granted (8)</a>
+      <a href="#us-granted">US Granted (7)</a>
+      <a href="#cn-public">CN Published Applications (17)</a>
+      <a href="#us-public">US Published Applications (16)</a>
+      <a href="#pct">PCT / WO Publications (14)</a>
+    </nav>
+  </section>
+
+  <section class="patent-section" id="granted">
+    <h2>Granted Patents</h2>
+    <p class="patent-note">Ordered by grant date, newest first within each region. Three CN grants with fee-related expiration remain here because they were granted.</p>
+    <div class="patent-group" id="cn-granted">
+      <h3>China (CN) — 8 Granted Patents</h3>
+      <ul class="pub-list">
+        <li class="pub-item" id="CN114897189B" data-date="2025-12-05">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN114897189A/en" target="_blank" rel="noopener noreferrer">CN114897189A</a> → <a href="https://patents.google.com/patent/CN114897189B/en" target="_blank" rel="noopener noreferrer">CN114897189B</a></p>
+          <span class="pub-title">Model Training Method, Video Encoding Method, and Video Decoding Method</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority / filing: 2022-06-23. A publication: 2022-08-12; B grant: 2025-12-05.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Associated records: WO2023246926A1, US20250117966A1.</p>
+        </li>
+        <li class="pub-item" id="CN114422795B" data-date="2025-09-16">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN114422795A/en" target="_blank" rel="noopener noreferrer">CN114422795A</a> → <a href="https://patents.google.com/patent/CN114422795B/en" target="_blank" rel="noopener noreferrer">CN114422795B</a></p>
+          <span class="pub-title">Facial Video Encoding Method, Decoding Method, and Apparatus</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority / filing: 2022-01-25. A publication: 2022-04-29; B grant: 2025-09-16.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active.</p>
+        </li>
+        <li class="pub-item" id="CN114401406B" data-date="2025-09-05">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN114401406A/en" target="_blank" rel="noopener noreferrer">CN114401406A</a> → <a href="https://patents.google.com/patent/CN114401406B/en" target="_blank" rel="noopener noreferrer">CN114401406B</a></p>
+          <span class="pub-title">Facial Video Encoding Method, Decoding Method, and Apparatus</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority / filing: 2022-01-25. A publication: 2022-04-26; B grant: 2025-09-05.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/CN114401406A/zh" target="_blank" rel="noopener noreferrer">Supplementary source 1 (original-language publication)</a></p>
+        </li>
+        <li class="pub-item" id="CN114205585B" data-date="2025-06-27">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN114205585A/en" target="_blank" rel="noopener noreferrer">CN114205585A</a> → <a href="https://patents.google.com/patent/CN114205585B/en" target="_blank" rel="noopener noreferrer">CN114205585B</a></p>
+          <span class="pub-title">Facial Video Encoding Method, Decoding Method, and Apparatus</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority / filing: 2022-01-25. A publication: 2022-03-18; B grant: 2025-06-27.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active.</p>
+        </li>
+        <li class="pub-item" id="CN114979672B" data-date="2025-05-02">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN114979672A/en" target="_blank" rel="noopener noreferrer">CN114979672A</a> → <a href="https://patents.google.com/patent/CN114979672B/en" target="_blank" rel="noopener noreferrer">CN114979672B</a></p>
+          <span class="pub-title">Video Encoding Method, Video Decoding Method, Electronic Device, and Storage Medium</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority / filing: 2022-06-23. A publication: 2022-08-30; B grant: 2025-05-02.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 202210716251.4.</p>
+        </li>
+        <li class="pub-item" id="CN110110807B" data-date="2023-01-03">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN110110807A/en" target="_blank" rel="noopener noreferrer">CN110110807A</a> → <a href="https://patents.google.com/patent/CN110110807B/en" target="_blank" rel="noopener noreferrer">CN110110807B</a></p>
+          <span class="pub-title">Leukocyte Extraction and Classification Based on Improved K-Means and Convolutional Neural Networks</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Liqun Lin; <span class="author-self">Bolin Chen</span></span>
+          <p>Applicant: Fuzhou University</p>
+          <p>Priority / filing: 2019-05-16. A publication: 2019-08-09; B grant: 2023-01-03.</p>
+          <p class="patent-status"><b>Granted; fee-related expiration indexed.</b> Source: record metadata; previously granted; Google Patents index: Expired - Fee Related (expiration for nonpayment of fees).</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/CN110110807A/zh" target="_blank" rel="noopener noreferrer">Supplementary source 1 (original-language publication)</a></p>
+        </li>
+        <li class="pub-item" id="CN111711816B" data-date="2022-11-11">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN111711816A/en" target="_blank" rel="noopener noreferrer">CN111711816A</a> → <a href="https://patents.google.com/patent/CN111711816B/en" target="_blank" rel="noopener noreferrer">CN111711816B</a></p>
+          <span class="pub-title">Objective Video Quality Assessment Based on Perceptible Coding-Effect Intensity</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Liqun Lin; Tiesong Zhao; Jiahui Liu; <span class="author-self">Bolin Chen</span></span>
+          <p>Applicant: Fuzhou University</p>
+          <p>Priority / filing: 2020-07-08. A publication: 2020-09-25; B grant: 2022-11-11.</p>
+          <p class="patent-status"><b>Granted; fee-related expiration indexed.</b> Source: record metadata; previously granted; Google Patents index: Expired - Fee Related (expiration for nonpayment of fees).</p>
+        </li>
+        <li class="pub-item" id="CN112541926B" data-date="2022-07-01">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN112541926A/en" target="_blank" rel="noopener noreferrer">CN112541926A</a> → <a href="https://patents.google.com/patent/CN112541926B/en" target="_blank" rel="noopener noreferrer">CN112541926B</a></p>
+          <span class="pub-title">Ambiguous-Pixel Segmentation Optimization Based on Improved FCN and DenseNet</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Liqun Lin; <span class="author-self">Bolin Chen</span>; Tiesong Zhao; Nanfeng Jiang; Xueqin Wu; Jing Yang</span>
+          <p>Applicant: Fuzhou University</p>
+          <p>Priority / filing: 2020-12-15. A publication: 2021-03-23; B grant: 2022-07-01.</p>
+          <p class="patent-status"><b>Granted; fee-related expiration indexed.</b> Source: record metadata; previously granted; Google Patents index: Expired - Fee Related (expiration for nonpayment of fees).</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="patent-group" id="us-granted">
+      <h3>United States (US) — 7 Granted Patents</h3>
+      <ul class="pub-list">
+        <li class="pub-item" id="US12804205B2" data-date="2026-11-17">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250088675A1/en" target="_blank" rel="noopener noreferrer">US20250088675A1</a> → <a href="https://patents.google.com/patent/US12804205B2/en" target="_blank" rel="noopener noreferrer">US12804205B2</a></p>
+          <span class="pub-title">Face feature translator for generative face video compression</span>
+          <span class="pub-authors">Inventors: Shanzhi YIN; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-09-10; filing: 2024-08-20. A1 publication: 2025-03-13; B2 grant: 2026-11-17.</p>
+          <p class="patent-status"><b>Granted; B2 current legal status not separately verified.</b> Source: record metadata; A1 record Google Patents index: Granted. Application: 18/810,257. The B2 number and grant date are confirmed in the same-application publications table; the B2 current legal status was not independently checked.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/US20250088675A1/en" target="_blank" rel="noopener noreferrer">Supplementary source 1 (same-application publications table)</a></p>
+        </li>
+        <li class="pub-item" id="US12777184B2" data-date="2026-10-27">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20240251098A1/en" target="_blank" rel="noopener noreferrer">US20240251098A1</a> → <a href="https://patents.google.com/patent/US12777184B2/en" target="_blank" rel="noopener noreferrer">US12777184B2</a></p>
+          <span class="pub-title">Method and apparatus for face video compression</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-01-19; filing: 2024-01-09. A1 publication: 2024-07-25; B2 grant: 2026-10-27.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 18/408,100. Supplementary USPTO grant gazette linked below.</p>
+          <p class="patent-sources"><a href="https://patentsgazette.uspto.gov/week43/OG/html/1551-4/US12777184-20261027.html" target="_blank" rel="noopener noreferrer">Supplementary source 1 (USPTO grant gazette)</a></p>
+        </li>
+        <li class="pub-item" id="US12684155B2" data-date="2026-07-14">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20240348816A1/en" target="_blank" rel="noopener noreferrer">US20240348816A1</a> → <a href="https://patents.google.com/patent/US12684155B2/en" target="_blank" rel="noopener noreferrer">US12684155B2</a></p>
+          <span class="pub-title">Method and non-transitory computer readable storage medium for video generative compression</span>
+          <span class="pub-authors">Inventors: Jie Chen; Yan Ye; <span class="author-self">Bolin Chen</span></span>
+          <p>Applicant: Alibaba Innovation Private Ltd</p>
+          <p>Priority: 2023-04-14; filing: 2024-04-05. A1 publication: 2024-10-17; B2 grant: 2026-07-14.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 18/628,002. A/B are publications of the same application.</p>
+        </li>
+        <li class="pub-item" id="US12621494B2" data-date="2026-05-05">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20240340456A1/en" target="_blank" rel="noopener noreferrer">US20240340456A1</a> → <a href="https://patents.google.com/patent/US12621494B2/en" target="_blank" rel="noopener noreferrer">US12621494B2</a></p>
+          <span class="pub-title">SEI message for generative face video</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Jie Chen; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba Innovation Private Ltd</p>
+          <p>Priority: 2023-04-06; filing: 2024-03-29. A1 publication: 2024-10-10; B2 grant: 2026-05-05.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 18/622,621. Supplementary USPTO grant gazette linked below.</p>
+          <p class="patent-sources"><a href="https://patentsgazette.uspto.gov/week18/OG/html/1546-1/US12621494-20260505.html" target="_blank" rel="noopener noreferrer">Supplementary source 1 (USPTO grant gazette)</a></p>
+        </li>
+        <li class="pub-item" id="US12621492B2" data-date="2026-05-05">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20240223813A1/en" target="_blank" rel="noopener noreferrer">US20240223813A1</a> → <a href="https://patents.google.com/patent/US12621492B2/en" target="_blank" rel="noopener noreferrer">US12621492B2</a></p>
+          <span class="pub-title">Method and apparatuses for using face video generative compression SEI message</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Jie Chen; Shurun WANG; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-01-01; filing: 2023-12-21. A1 publication: 2024-07-04; B2 grant: 2026-05-05.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 18/392,557. Supplementary USPTO grant gazette linked below.</p>
+          <p class="patent-sources"><a href="https://patentsgazette.uspto.gov/week18/OG/html/1546-1/US12621492-20260505.html" target="_blank" rel="noopener noreferrer">Supplementary source 1 (USPTO grant gazette)</a></p>
+        </li>
+        <li class="pub-item" id="US12477120B2" data-date="2025-11-18">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20240129487A1/en" target="_blank" rel="noopener noreferrer">US20240129487A1</a> → <a href="https://patents.google.com/patent/US12477120B2/en" target="_blank" rel="noopener noreferrer">US12477120B2</a></p>
+          <span class="pub-title">Keypoints based video compression</span>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Original applicant: Alibaba Damo Hangzhou Technology Co Ltd</p>
+          <p>Current indexed rights holder: Vdt Ip Protection LLC</p>
+          <p>Priority: 2022-10-17; filing: 2023-10-10. A1 publication: 2024-04-18; B2 grant: 2025-11-18.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 18/484,134. Inventor order follows the record metadata, with Zhao Wang first.</p>
+        </li>
+        <li class="pub-item" id="US12470746B2" data-date="2025-11-11">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20240146963A1/en" target="_blank" rel="noopener noreferrer">US20240146963A1</a> → <a href="https://patents.google.com/patent/US12470746B2/en" target="_blank" rel="noopener noreferrer">US12470746B2</a></p>
+          <span class="pub-title">Method and apparatus for talking face video compression</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Original applicant: Alibaba Damo Hangzhou Technology Co Ltd</p>
+          <p>Current indexed rights holder: Vdt Ip Protection LLC</p>
+          <p>Priority: 2022-10-17; filing: 2023-10-10. A1 publication: 2024-05-02; B2 grant: 2025-11-11.</p>
+          <p class="patent-status"><b>Granted.</b> Source: record metadata; Google Patents index: Active. Application: 18/484,099. A/B are publications of the same application.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="patent-section" id="published">
+    <h2>Published Applications (Grant Not Confirmed)</h2>
+    <p class="patent-note">Ordered by publication date, newest first within each region. Rejected applications remain listed as published records, not as pending applications.</p>
+    <div class="patent-group" id="cn-public">
+      <h3>China (CN) — 17 Published Applications</h3>
+      <ul class="pub-list">
+        <li class="pub-item" id="CN122319660A" data-date="2026-06-30">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN122319660A/en" target="_blank" rel="noopener noreferrer">CN122319660A</a></p>
+          <span class="pub-title">Relative Difference Metric for Frame Coding and Two-Stage Training for Generative Face Video Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Renjie Zou; <span class="author-self">Bolin Chen</span>; Ru-Ling Liao; Jie Chen; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-01-09; filing: 2025-01-09. Publication: 2026-06-30.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN122269043A" data-date="2026-06-23">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN122269043A/en" target="_blank" rel="noopener noreferrer">CN122269043A</a></p>
+          <span class="pub-title">Generative Face Video Compression Using a Face Feature Translator</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Shanzhi Yin; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-12-22; filing: 2025-12-19. Publication: 2026-06-23.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN121842387A" data-date="2026-04-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN121842387A/en" target="_blank" rel="noopener noreferrer">CN121842387A</a></p>
+          <span class="pub-title">Resolution-Expandable Neural Network for Generative Video Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Shanzhi Yin; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-30. Publication: 2026-04-10.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN121842389A" data-date="2026-04-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN121842389A/en" target="_blank" rel="noopener noreferrer">CN121842389A</a></p>
+          <span class="pub-title">Methods for Multi-Granularity Temporal Trajectory Representations for Generative Video Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Shanzhi Yin; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-30. Publication: 2026-04-10.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN121842393A" data-date="2026-04-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN121842393A/en" target="_blank" rel="noopener noreferrer">CN121842393A</a></p>
+          <span class="pub-title">Progressive Face Video Compression Framework with Adaptive Visual Tokens</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Yan Ye; Jie Chen; Ru-Ling Liao</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-30. Publication: 2026-04-10.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN121842388A" data-date="2026-04-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN121842388A/en" target="_blank" rel="noopener noreferrer">CN121842388A</a></p>
+          <span class="pub-title">Method and System for Motion-Pattern-Prior-Based Generative Video Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Shanzhi Yin; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-30. Publication: 2026-04-10.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN121336402A" data-date="2026-01-13">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN121336402A/en" target="_blank" rel="noopener noreferrer">CN121336402A</a></p>
+          <span class="pub-title">Face Feature Translator for Generative Face Video Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Shanzhi Yin; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-09-10; filing: 2024-08-30. Publication: 2026-01-13.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN121312132A" data-date="2026-01-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN121312132A/en" target="_blank" rel="noopener noreferrer">CN121312132A</a></p>
+          <span class="pub-title">Generative Face Video Compression Using a Dense Motion Flow Translator</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Shanzhi Yin; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-09-10; filing: 2024-08-26. Publication: 2026-01-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN120693876A" data-date="2025-09-23">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN120693876A/en" target="_blank" rel="noopener noreferrer">CN120693876A</a></p>
+          <span class="pub-title">Method and Non-Transitory Computer-Readable Storage Medium for Video Generative Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Jie Chen; Yan Ye; <span class="author-self">Bolin Chen</span></span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-04-14; filing: 2024-04-12. Publication: 2025-09-23.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN120615301A" data-date="2025-09-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN120615301A/en" target="_blank" rel="noopener noreferrer">CN120615301A</a></p>
+          <span class="pub-title">SEI Message for Generative Face Video</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Jie Chen; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba Innovation Private Ltd</p>
+          <p>Priority: 2023-04-06; filing: 2024-04-03. Publication: 2025-09-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN120513631A" data-date="2025-08-19">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN120513631A/en" target="_blank" rel="noopener noreferrer">CN120513631A</a></p>
+          <span class="pub-title">Method and Apparatus for Using a Face Video Generative Compression SEI Message</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Jie Chen; Shurun Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-01-01; filing: 2023-12-27. Publication: 2025-08-19.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN120434405A" data-date="2025-08-05">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN120434405A/en" target="_blank" rel="noopener noreferrer">CN120434405A</a></p>
+          <span class="pub-title">Video Decoding Method, Video Encoding Method, Apparatus, and Storage Medium</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2022-06-23; actual divisional filing date: not verified. Publication: 2025-08-05.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Divisional application: 202510430006.0; parent: CN114979672B. The parent's filing date must not be reused as the divisional filing date.</p>
+        </li>
+        <li class="pub-item" id="CN120323015A" data-date="2025-07-15">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN120323015A/en" target="_blank" rel="noopener noreferrer">CN120323015A</a></p>
+          <span class="pub-title">Method and Apparatus for Face Video Compression</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-01-19; filing: 2024-01-15. Publication: 2025-07-15.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN120034653A" data-date="2025-05-23">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN120034653A/en" target="_blank" rel="noopener noreferrer">CN120034653A</a></p>
+          <span class="pub-title">Human Body Video Encoding, Decoding, and Communication Methods, and Model Optimization Method</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba DAMO Academy (index shorthand; legal name not verified)</p>
+          <p>Priority / filing: 2025-01-22. Publication: 2025-05-23.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; legal applicant name awaits verification; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN119678496A" data-date="2025-03-21">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN119678496A/en" target="_blank" rel="noopener noreferrer">CN119678496A</a></p>
+          <span class="pub-title">Method and Apparatus for Talking Face Video Compression</span>
+          <p class="patent-note">English translation. Source name spelling differs from other CN records; romanized for display.</p>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2022-10-17; filing: 2023-10-17. Publication: 2025-03-21.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending; the source spelling of Shiqi Wang is retained in the master record, not silently replaced by another CN spelling; no grant record found.</p>
+        </li>
+        <li class="pub-item" id="CN111767964A" data-date="2020-10-13">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN111767964A/en" target="_blank" rel="noopener noreferrer">CN111767964A</a></p>
+          <span class="pub-title">Image Classification with Multi-Channel Feature Relabeling Based on Improved DenseNet</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Liqun Lin; <span class="author-self">Bolin Chen</span>; Tiesong Zhao; Jiahui Liu</span>
+          <p>Applicant: Fuzhou University</p>
+          <p>Priority / filing: 2020-07-08. Publication: 2020-10-13.</p>
+          <p class="patent-status"><b>Rejected application; grant not confirmed.</b> Source: record metadata; rejection event found: 2023-10-27; Google Patents index: Ceased; no B grant found.</p>
+        </li>
+        <li class="pub-item" id="CN110032662A" data-date="2019-07-19">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/CN110032662A/en" target="_blank" rel="noopener noreferrer">CN110032662A</a></p>
+          <span class="pub-title">Video-Image Distortion-Effect Model Construction Based on an Improved Dice Loss Function</span>
+          <p class="patent-note">English translation.</p>
+          <span class="pub-authors">Inventors: Liqun Lin; <span class="author-self">Bolin Chen</span></span>
+          <p>Applicant: Fuzhou University</p>
+          <p>Priority / filing: 2019-05-16. Publication: 2019-07-19.</p>
+          <p class="patent-status"><b>Rejected application; grant not confirmed.</b> Source: record metadata; rejection event found: 2023-10-27; Google Patents index: Ceased; no B grant found.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="patent-group" id="us-public">
+      <h3>United States (US) — 16 Published Applications</h3>
+      <ul class="pub-list">
+        <li class="pub-item" id="US20260212535A1" data-date="2026-07-23">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260212535A1/en" target="_blank" rel="noopener noreferrer">US20260212535A1</a></p>
+          <span class="pub-title">Human body video coding, decoding, and communication method, and model optimization method</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba Damo Hangzhou Technology Co Ltd</p>
+          <p>Priority: 2025-01-21; filing: 2026-01-13. Publication: 2026-07-23.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/447,990; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20260181153A1" data-date="2026-06-25">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260181153A1/en" target="_blank" rel="noopener noreferrer">US20260181153A1</a></p>
+          <span class="pub-title">Face feature translator for generative face video compression and method for generative face video compression using the same</span>
+          <span class="pub-authors">Inventors: Shanzhi YIN; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-12-22; filing: 2025-11-04. Publication: 2026-06-25.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/379,516; a different application from US12804205B2, not merged by similar title.</p>
+        </li>
+        <li class="pub-item" id="US20260101042A1" data-date="2026-04-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260101042A1/en" target="_blank" rel="noopener noreferrer">US20260101042A1</a></p>
+          <span class="pub-title">Progressive face video compression framework with adaptive visual tokens</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Yan Ye; Jie Chen; Ru-Ling Liao</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-10. Publication: 2026-04-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/325,131; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20260101055A1" data-date="2026-04-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260101055A1/en" target="_blank" rel="noopener noreferrer">US20260101055A1</a></p>
+          <span class="pub-title">Resolution-expandable neural network for generative video compression</span>
+          <span class="pub-authors">Inventors: Shanzhi YIN; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-09. Publication: 2026-04-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/323,240; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20260101041A1" data-date="2026-04-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260101041A1/en" target="_blank" rel="noopener noreferrer">US20260101041A1</a></p>
+          <span class="pub-title">Methods for multi-granularity temporal trajectory representations for generative video compression</span>
+          <span class="pub-authors">Inventors: Shanzhi YIN; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-04. Publication: 2026-04-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/319,319; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20260101040A1" data-date="2026-04-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260101040A1/en" target="_blank" rel="noopener noreferrer">US20260101040A1</a></p>
+          <span class="pub-title">Methods and system for motion- pattern-prior-based generative video compression</span>
+          <span class="pub-authors">Inventors: Shanzhi YIN; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-10-09; filing: 2025-09-04. Publication: 2026-04-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/319,162; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20260012646A1" data-date="2026-01-08">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20260012646A1/en" target="_blank" rel="noopener noreferrer">US20260012646A1</a></p>
+          <span class="pub-title">Supplemental enhancement information (sei) message for generative face video</span>
+          <span class="pub-authors">Inventors: Jie Chen; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-07-05; filing: 2025-06-26. Publication: 2026-01-08.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/251,203; a different application from US12621494B2, not merged by similar title.</p>
+        </li>
+        <li class="pub-item" id="US20250330624A1" data-date="2025-10-23">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250330624A1/en" target="_blank" rel="noopener noreferrer">US20250330624A1</a></p>
+          <span class="pub-title">Pleno-generation face video compression framework for generative face video compression</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Yan Ye; Jie Chen; Ru-Ling Liao; Shiqi Wang</span>
+          <p>Original applicant: Alibaba China Co Ltd</p>
+          <p>Current indexed rights holder: Vdt Ip Protection LLC</p>
+          <p>Priority: 2024-04-09; filing: 2025-03-31. Publication: 2025-10-23.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/096,523; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20250330604A1" data-date="2025-10-23">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250330604A1/en" target="_blank" rel="noopener noreferrer">US20250330604A1</a></p>
+          <span class="pub-title">Consistent resampling factors and adaptive resampling factors for features in generative face video compression</span>
+          <span class="pub-authors">Inventors: Renjie Zou; <span class="author-self">Bolin Chen</span>; Ru-Ling Liao; Jie Chen; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-04-09; filing: 2025-03-31. Publication: 2025-10-23.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/096,648; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20250317585A1" data-date="2025-10-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250317585A1/en" target="_blank" rel="noopener noreferrer">US20250317585A1</a></p>
+          <span class="pub-title">Signaling methods for scalable generative video coding</span>
+          <span class="pub-authors">Inventors: Jie Chen; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-04-07; filing: 2025-03-31. Publication: 2025-10-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/096,387; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20250317602A1" data-date="2025-10-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250317602A1/en" target="_blank" rel="noopener noreferrer">US20250317602A1</a></p>
+          <span class="pub-title">Scalable generative video coding</span>
+          <span class="pub-authors">Inventors: Jie Chen; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-04-06; filing: 2025-03-31. Publication: 2025-10-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/096,404; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20250317605A1" data-date="2025-10-09">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250317605A1/en" target="_blank" rel="noopener noreferrer">US20250317605A1</a></p>
+          <span class="pub-title">Progressive generative face video compression with bandwidth intelligence</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Yan Ye; Jie Chen; Ru-Ling Liao; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-04-09; filing: 2025-03-31. Publication: 2025-10-09.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/096,546; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20250227268A1" data-date="2025-07-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250227268A1/en" target="_blank" rel="noopener noreferrer">US20250227268A1</a></p>
+          <span class="pub-title">Relative difference metric for frame coding and two-stage training for generative face video compression</span>
+          <span class="pub-authors">Inventors: Renjie Zou; <span class="author-self">Bolin Chen</span>; Ru-Ling Liao; Jie Chen; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-01-09; filing: 2025-01-02. Publication: 2025-07-10.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 19/008,505; no B grant found in the same-application publications table.</p>
+        </li>
+        <li class="pub-item" id="US20250131599A1" data-date="2025-04-24">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250131599A1/en" target="_blank" rel="noopener noreferrer">US20250131599A1</a></p>
+          <span class="pub-title">Video Encoding Method, Video Decoding Method, and Electronic Device and Storage Medium</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Original applicant: Alibaba China Co Ltd</p>
+          <p>Current indexed rights holder: Vdt Ip Protection LLC</p>
+          <p>Priority: 2022-06-23; filing: 2024-12-20. Publication: 2025-04-24.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 18/990,984; associated records: CN114979672 / WO2023246923A1; no B grant found.</p>
+        </li>
+        <li class="pub-item" id="US20250117966A1" data-date="2025-04-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250117966A1/en" target="_blank" rel="noopener noreferrer">US20250117966A1</a></p>
+          <span class="pub-title">Model training method, video encoding method, and video decoding method</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Original applicant: Alibaba China Co Ltd</p>
+          <p>Current indexed rights holder: Vdt Ip Protection LLC</p>
+          <p>Priority: 2022-06-23; filing: 2024-12-19. Publication: 2025-04-10.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 18/988,585; associated records: CN114897189 / WO2023246926A1; no B grant found.</p>
+        </li>
+        <li class="pub-item" id="US20250088636A1" data-date="2025-03-13">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/US20250088636A1/en" target="_blank" rel="noopener noreferrer">US20250088636A1</a></p>
+          <span class="pub-title">Method, non-transitory computer readable storage medium and decoder for generative face video compression using dense motion flow translator</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Shanzhi YIN; Yan Ye; Shiqi Wang</span>
+          <p>Original applicant: Alibaba China Co Ltd</p>
+          <p>Current indexed rights holder: Vdt Ip Protection LLC</p>
+          <p>Priority: 2023-09-10; filing: 2024-08-12. Publication: 2025-03-13.</p>
+          <p class="patent-status"><b>Grant not confirmed.</b> Source: record metadata; Google Patents index: Pending. Application: 18/800,573; no B grant found in the same-application publications table.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="patent-section" id="international">
+    <h2>PCT International Publications</h2>
+    <p class="patent-note">WO records are international application publications, not international grants. Grant status is not applicable. National rights must be checked separately; Ceased in the PCT index does not imply that CN/US or other national rights have expired. Specific links below do not establish a formal national-stage procedure type or a complete family. Ordered by publication date, newest first.</p>
+    <div class="patent-group" id="pct">
+      <h3>PCT / WO — 14 International Publications</h3>
+      <ul class="pub-list">
+        <li class="pub-item" id="WO2026194655A1" data-date="2026-09-24">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2026194655A1/en" target="_blank" rel="noopener noreferrer">WO2026194655A1</a></p>
+          <span class="pub-title">Video coding method, video decoding method, and non-transitory computer-readable storage medium</span>
+          <span class="pub-authors">Inventors: Shanzhi Yin; <span class="author-self">Bolin Chen</span>; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2025-03-17; PCT filing: 2026-03-04. Publication: 2026-09-24.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2026/081296; Google Patents index: Pending; international publication only.</p>
+        </li>
+        <li class="pub-item" id="WO2025149006A1" data-date="2025-07-17">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2025149006A1/en" target="_blank" rel="noopener noreferrer">WO2025149006A1</a></p>
+          <span class="pub-title">Relative difference metric for frame coding and two-stage training for generative face video compression</span>
+          <span class="pub-authors">Inventors: Renjie ZOU; <span class="author-self">Bolin Chen</span>; Ru-Ling Liao; Jie Chen; Yan Ye</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2024-01-09; PCT filing: 2025-01-09. Publication: 2025-07-17.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2025/071632; Google Patents index: Ceased; international publication only, national rights require separate checking.</p>
+        </li>
+        <li class="pub-item" id="WO2025051017A1" data-date="2025-03-13">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2025051017A1/en" target="_blank" rel="noopener noreferrer">WO2025051017A1</a></p>
+          <span class="pub-title">Method, non-transitory computer readable storage medium and decoder for generative face video compression using dense motion flow translator</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Shanzhi YIN; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-09-10; PCT filing: 2024-08-26. Publication: 2025-03-13.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2024/114548; Google Patents index: Ceased; international publication only, national rights require separate checking.</p>
+        </li>
+        <li class="pub-item" id="WO2025051063A1" data-date="2025-03-13">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2025051063A1/en" target="_blank" rel="noopener noreferrer">WO2025051063A1</a></p>
+          <span class="pub-title">Face feature translator for generative face video compression</span>
+          <span class="pub-authors">Inventors: Shanzhi YIN; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-09-10; PCT filing: 2024-08-30. Publication: 2025-03-13.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2024/115891; Google Patents index: Ceased; international publication only; association with US12804205B2 is not inferred from an identical title.</p>
+        </li>
+        <li class="pub-item" id="WO2024213136A1" data-date="2024-10-17">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2024213136A1/en" target="_blank" rel="noopener noreferrer">WO2024213136A1</a></p>
+          <span class="pub-title">Method and non-transitory computer readable storage medium for video generative compression</span>
+          <span class="pub-authors">Inventors: Jie Chen; Yan Ye; <span class="author-self">Bolin Chen</span></span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-04-14; PCT filing: 2024-04-12. Publication: 2024-10-17.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2024/087568; Google Patents index: Ceased; international publication only; association with a US grant is not inferred from an identical title.</p>
+        </li>
+        <li class="pub-item" id="WO2024210839A1" data-date="2024-10-10">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2024210839A1/en" target="_blank" rel="noopener noreferrer">WO2024210839A1</a></p>
+          <span class="pub-title">Sei message for generative face video</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Jie Chen; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba Innovation Private Ltd</p>
+          <p>Priority: 2023-04-06; PCT filing: 2024-04-03. Publication: 2024-10-10.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/SG2024/050223; Google Patents index: Ceased; the US12621494B2 timeline cites this PCT; US grant: 2026-05-05. WO itself is not a grant.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/US12621494B2/en" target="_blank" rel="noopener noreferrer">Supplementary source 1 (citing US timeline)</a></p>
+        </li>
+        <li class="pub-item" id="WO2024153042A1" data-date="2024-07-25">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2024153042A1/en" target="_blank" rel="noopener noreferrer">WO2024153042A1</a></p>
+          <span class="pub-title">Method and apparatus for face video compression</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba Damo Hangzhou Technology Co Ltd</p>
+          <p>Priority: 2023-01-19; PCT filing: 2024-01-15. Publication: 2024-07-25.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2024/072395; Google Patents index: Ceased; the US12777184B2 timeline cites this PCT; US grant: 2026-10-27. Formal national-stage procedure type not confirmed.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/US12777184B2/en" target="_blank" rel="noopener noreferrer">Supplementary source 1 (citing US timeline)</a></p>
+        </li>
+        <li class="pub-item" id="WO2024140773A1" data-date="2024-07-04">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2024140773A1/en" target="_blank" rel="noopener noreferrer">WO2024140773A1</a></p>
+          <span class="pub-title">Method and apparatuses for using face video generative compression sei message</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Jie Chen; Shurun WANG; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2023-01-01; PCT filing: 2023-12-27. Publication: 2024-07-04.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/142256; Google Patents index: Ceased; the US12621492B2 timeline cites this PCT; US grant: 2026-05-05. WO itself is not a grant.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/US12621492B2/en" target="_blank" rel="noopener noreferrer">Supplementary source 1 (citing US timeline)</a></p>
+        </li>
+        <li class="pub-item" id="WO2024083100A1" data-date="2024-04-25">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2024083100A1/en" target="_blank" rel="noopener noreferrer">WO2024083100A1</a></p>
+          <span class="pub-title">Method and apparatus for talking face video compression</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba Damo Hangzhou Technology Co Ltd</p>
+          <p>Priority: 2022-10-17; PCT filing: 2023-10-17. Publication: 2024-04-25.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/124879; Google Patents index: Ceased; the US12470746B2 timeline cites this PCT; US grant: 2025-11-11. Formal national-stage procedure type not confirmed.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/US12470746B2/en" target="_blank" rel="noopener noreferrer">Supplementary source 1 (citing US timeline)</a></p>
+        </li>
+        <li class="pub-item" id="WO2024083092A1" data-date="2024-04-25">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2024083092A1/en" target="_blank" rel="noopener noreferrer">WO2024083092A1</a></p>
+          <span class="pub-title">Keypoints based video compression</span>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba Damo Hangzhou Technology Co Ltd</p>
+          <p>Priority: 2022-10-17; PCT filing: 2023-10-16. Publication: 2024-04-25.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/124825; Google Patents index: Ceased; the US12477120B2 timeline cites this PCT; US grant: 2025-11-18. Formal national-stage procedure type not confirmed.</p>
+          <p class="patent-sources"><a href="https://patents.google.com/patent/US12477120B2/en" target="_blank" rel="noopener noreferrer">Supplementary source 1 (citing US timeline)</a></p>
+        </li>
+        <li class="pub-item" id="WO2023246926A1" data-date="2023-12-28">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2023246926A1/en" target="_blank" rel="noopener noreferrer">WO2023246926A1</a></p>
+          <span class="pub-title">Model training method, video encoding method, and video decoding method</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2022-06-23; PCT filing: 2023-06-21. Publication: 2023-12-28.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/101961; Google Patents index: Ceased; associated records: CN114897189, US20250117966A1; international publication only.</p>
+        </li>
+        <li class="pub-item" id="WO2023246923A1" data-date="2023-12-28">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2023246923A1/en" target="_blank" rel="noopener noreferrer">WO2023246923A1</a></p>
+          <span class="pub-title">Video encoding method, video decoding method, and electronic device and storage medium</span>
+          <span class="pub-authors">Inventors: <span class="author-self">Bolin Chen</span>; Zhao Wang; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2022-06-23; PCT filing: 2023-06-21. Publication: 2023-12-28.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/101958; Google Patents index: Ceased; associated records: CN114979672, US20250131599A1; international publication only.</p>
+        </li>
+        <li class="pub-item" id="WO2023143349A1" data-date="2023-08-03">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2023143349A1/en" target="_blank" rel="noopener noreferrer">WO2023143349A1</a></p>
+          <span class="pub-title">Facial video encoding method and apparatus, and facial video decoding method and apparatus</span>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2022-01-25; PCT filing: 2023-01-19. Publication: 2023-08-03.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/073054; Google Patents index: Ceased; international publication only, national rights require separate checking.</p>
+        </li>
+        <li class="pub-item" id="WO2023143331A1" data-date="2023-08-03">
+          <p class="patent-numbers"><a href="https://patents.google.com/patent/WO2023143331A1/en" target="_blank" rel="noopener noreferrer">WO2023143331A1</a></p>
+          <span class="pub-title">Facial video encoding method, facial video decoding method, and apparatus</span>
+          <span class="pub-authors">Inventors: Zhao Wang; <span class="author-self">Bolin Chen</span>; Yan Ye; Shiqi Wang</span>
+          <p>Applicant: Alibaba China Co Ltd</p>
+          <p>Priority: 2022-01-25; PCT filing: 2023-01-18. Publication: 2023-08-03.</p>
+          <p class="patent-status"><b>PCT international publication — not a grant.</b> Source: record metadata; PCT/CN2023/073013; Google Patents index: Ceased; Chinese priority applications correspond to CN114401406B and CN114205585B; this does not establish a PCT national-stage grant.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="footer">
+  &copy; <span class="author-name">Bolin Chen</span> &nbsp;|&nbsp; Last updated: Dec. 15, 2026
+</div>
+
+<script src="assets/js/main.js?v=20260817"></script>
+</body>
+</html>
